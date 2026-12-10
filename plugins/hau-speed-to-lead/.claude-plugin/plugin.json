@@ -1,0 +1,9 @@
+{
+  "name": "hau-speed-to-lead",
+  "displayName": "Speed to Lead",
+  "version": "1.1.0",
+  "description": "Hyper AI University Speed to Lead: everyone who shows interest in your business gets a personal reply ready within the hour, in your voice, as a draft in your own mailbox. It then follows the conversation with reminders and check-backs until the lead is won, lost or goes quiet, and keeps your pipeline in Notion and your CRM up to date. It never makes or sends quotes. Needs the Business Brain plugin.",
+  "author": {
+    "name": "Hyper Entrepreneur"
+  }
+}

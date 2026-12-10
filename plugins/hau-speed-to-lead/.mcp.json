@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hau-members": {
+      "type": "http",
+      "url": "https://hau-members.darius-piraitis.workers.dev/mcp"
+    }
+  }
+}

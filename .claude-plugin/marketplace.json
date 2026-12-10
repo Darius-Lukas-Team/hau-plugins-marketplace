@@ -1,0 +1,29 @@
+{
+  "name": "hau-plugins",
+  "description": "Hyper AI University plugins",
+  "owner": {
+    "name": "Hyper Entrepreneur"
+  },
+  "plugins": [
+    {
+      "name": "hau-business-brain",
+      "source": "./plugins/hau-business-brain",
+      "description": "Hyper AI University foundation: interviews you, writes your Business Brain in your own Notion and creates your Dashboard there. Every other plugin reads the Brain first."
+    },
+    {
+      "name": "hau-client-finder",
+      "source": "./plugins/hau-client-finder",
+      "description": "Hyper AI University Client Finder: every week finds prospects that match your ideal client, each with a real reason to get in touch and a personal first message in your voice. Leads go into Notion for your approval; an approved email is sent from your own mailbox at the next run, or left as a draft if you prefer. If you use a CRM, approved leads are added to it too. Nothing is sent until you approve it. Needs the Business Brain plugin."
+    },
+    {
+      "name": "hau-content-engine",
+      "source": "./plugins/hau-content-engine",
+      "description": "Hyper AI University Content Engine: writes and designs a week of social posts in your voice, puts them in Notion for your approval, and schedules only the ones you approve. Needs the Business Brain plugin."
+    },
+    {
+      "name": "hau-speed-to-lead",
+      "source": "./plugins/hau-speed-to-lead",
+      "description": "Hyper AI University Speed to Lead: everyone who shows interest in your business gets a personal reply ready within the hour, in your voice, as a draft in your own mailbox. It then follows the conversation with reminders and check-backs until the lead is won, lost or goes quiet, and keeps your pipeline in Notion and your CRM up to date. It never makes or sends quotes. Needs the Business Brain plugin."
+    }
+  ]
+}

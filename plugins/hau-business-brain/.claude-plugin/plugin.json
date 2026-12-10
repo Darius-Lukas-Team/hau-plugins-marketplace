@@ -1,0 +1,9 @@
+{
+  "name": "hau-business-brain",
+  "displayName": "Business Brain",
+  "version": "0.6.0",
+  "description": "Hyper AI University foundation: interviews you, writes your Business Brain in your own Notion and creates your Dashboard there. Every other plugin reads the Brain first.",
+  "author": {
+    "name": "Hyper Entrepreneur"
+  }
+}

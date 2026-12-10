@@ -1,0 +1,9 @@
+{
+  "name": "hau-client-finder",
+  "displayName": "Client Finder",
+  "version": "1.3.0",
+  "description": "Hyper AI University Client Finder: every week finds prospects that match your ideal client, each with a real reason to get in touch and a personal first message in your voice. Leads go into Notion for your approval; an approved email is sent from your own mailbox at the next run, or left as a draft if you prefer. If you use a CRM, approved leads are added to it too. Nothing is sent until you approve it. Needs the Business Brain plugin.",
+  "author": {
+    "name": "Hyper Entrepreneur"
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post picture</title>
+<style id="fonts"></style>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    font-family: "Brand", "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .card {
+    position: relative; width: 100vw; height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 7vmin;
+    background: var(--main); color: var(--on-main);
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .logo { background: #fff; border-radius: 1.6vmin; padding: 1.6vmin 2.2vmin; display: inline-flex; align-items: center; }
+  .logo img { height: 6.5vmin; max-width: 38vw; object-fit: contain; display: block; }
+  .logo .name { color: #14171a; font-weight: 800; font-size: 3.2vmin; letter-spacing: -0.01em; }
+  .body { display: flex; flex-direction: column; gap: 3vmin; flex: 1; justify-content: center; min-height: 0; }
+  .bar { width: 12vmin; height: 1.2vmin; border-radius: 1vmin; background: var(--accent); }
+  h1 { font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; max-width: 92%; }
+  .sub { font-weight: 400; font-size: 3.6vmin; line-height: 1.35; max-width: 85%; }
+  ol { list-style: none; display: flex; flex-direction: column; gap: 2.6vmin; }
+  li { display: flex; align-items: flex-start; gap: 2.6vmin; font-size: 3.6vmin; line-height: 1.3; font-weight: 600; }
+  li .n { flex: none; width: 6vmin; height: 6vmin; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+          display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 3.2vmin; }
+  .foot { font-weight: 600; font-size: 2.6vmin; letter-spacing: 0.01em; margin-top: 2.5vmin; }
+
+  .card.list, .card.light { background: var(--bg); color: var(--on-bg); border-top: 2.2vmin solid var(--accent-light); }
+  .card.list .bar, .card.light .bar, .card.list li .n { background: var(--accent-light); color: var(--on-accent-light); }
+  .card.list h1, .card.light h1 { color: var(--main-text); }
+  .card.list .foot, .card.light .foot { color: var(--main-text); }
+  .card.list .logo, .card.light .logo { background: transparent; padding: 0; }
+
+  .card.photo { background: #000; justify-content: space-between; }
+  .card.photo .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .card.photo::after { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to top, var(--main) 0%, var(--main-fade) 42%, transparent 72%); }
+  .card.photo .body { justify-content: flex-end; }
+  .card.photo > :not(.bg) { position: relative; z-index: 2; }
+  .card.photo .bar { display: none; }
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script id="post-data" type="application/json">{"layout":"statement","name":"Hartley Plumbing & Heating","headline":"Book your boiler service before the first frost","subline":"Most December breakdowns we see could have been caught in October.","footer":"hartleyplumbing.co.uk · 0113 496 0000","colors":{"main":"#0E4A7B","accent":"#C2531B","background":"#F4F7FA"}}</script>
+<script>
+  const d = JSON.parse(document.getElementById('post-data').textContent);
+  const c = d.colors || {};
+  const hex = h => { h = (h || '').replace('#', ''); if (h.length === 3) h = [...h].map(x => x + x).join(''); return /^[0-9a-f]{6}$/i.test(h) ? '#' + h : null; };
+  const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(1 + i, 3 + i), 16) / 255);
+  const lum = h => { const [r, g, b] = rgb(h).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const on = h => contrast(h, '#ffffff') >= contrast(h, '#14171a') ? '#ffffff' : '#14171a';
+  const main = hex(c.main) || '#1f2937', accent = hex(c.accent) || main, bg = hex(c.background) || '#f6f5f2';
+  const s = document.documentElement.style;
+  s.setProperty('--main', main); s.setProperty('--on-main', on(main));
+  s.setProperty('--accent', accent); s.setProperty('--on-accent', on(accent));
+  s.setProperty('--bg', bg); s.setProperty('--on-bg', on(bg));
+  s.setProperty('--main-text', contrast(main, bg) >= 3 ? main : on(bg));
+  s.setProperty('--main-fade', main + 'd9');
+  const accentLight = contrast(accent, bg) >= 1.6 ? accent : main;
+  s.setProperty('--accent-light', accentLight); s.setProperty('--on-accent-light', on(accentLight));
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const card = document.getElementById('card');
+  const layout = ['statement', 'list', 'photo'].includes(d.layout) && !(d.layout === 'photo' && !d.photo) ? d.layout : 'statement';
+  card.classList.add(layout);
+  if (layout === 'statement' && d.background === 'light') card.classList.add('light');
+  if (layout === 'photo') { const img = el('img', 'bg'); img.src = d.photo; img.alt = ''; card.append(img); }
+
+  const header = el('div', 'top'), logo = el('div', 'logo');
+  if (d.logo) { const img = el('img'); img.src = d.logo; img.alt = d.name || ''; logo.append(img); }
+  else if (d.name) logo.append(el('span', 'name', d.name));
+  if (logo.childNodes.length) header.append(logo);
+
+  const body = el('div', 'body');
+  if (layout !== 'list') body.append(el('div', 'bar'));
+  const h1 = el('h1', null, d.headline || '');
+  body.append(h1);
+  if (layout === 'list' && Array.isArray(d.points) && d.points.length) {
+    const ol = el('ol');
+    d.points.slice(0, 4).forEach((p, i) => { const li = el('li'); li.append(el('span', 'n', String(i + 1)), el('span', null, p)); ol.append(li); });
+    body.append(ol);
+  } else if (d.subline) body.append(el('p', 'sub', d.subline));
+
+  card.append(header, body);
+  if (d.footer) card.append(el('div', 'foot', d.footer));
+
+  const vmin = Math.min(innerWidth, innerHeight) / 100;
+  const fits = () => body.scrollHeight <= body.clientHeight + 1 && h1.scrollWidth <= h1.clientWidth + 1;
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
+    let size = (layout === 'list' ? 7.5 : 9.5) * vmin;
+    h1.style.fontSize = size + 'px';
+    while (!fits() && size > 5.5 * vmin) { size -= 0.25 * vmin; h1.style.fontSize = size + 'px'; }
+    window.fitted = fits();
+    window.ready = true;
+  });
+</script>
+</body>
+</html>

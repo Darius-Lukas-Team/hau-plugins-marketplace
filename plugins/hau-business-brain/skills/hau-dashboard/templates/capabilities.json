@@ -1,0 +1,1 @@
+{"mcp": {"servers": [{"server": "Notion", "tools": ["notion-fetch", "notion-query-data-sources"]}, {"server": "HAU Community", "tools": ["get_hau_feed"]}]}}
