@@ -1,6 +1,6 @@
 # Hyper AI University plugins
 
-**Claude desktop app:** open Customize > Plugins > Add > Add marketplace, paste `Darius-Lukas-Team/hau-plugins-marketplace`, then add Business Brain first and any other plugins you use.
+**Claude desktop app:** open Customize > Plugins > Add > Add marketplace, paste `https://github.com/Darius-Lukas-Team/hau-plugins-marketplace`, then add Business Brain first and any other plugins you use.
 
 **Claude Code:**
 
