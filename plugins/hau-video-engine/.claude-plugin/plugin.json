@@ -1,0 +1,9 @@
+{
+  "name": "hau-video-engine",
+  "displayName": "Video Engine",
+  "version": "0.1.0",
+  "description": "Hyper AI University Video Engine: drop raw footage in a folder and say \"edit this\". Claude plans the edit, cuts silences, filler words and retakes, blurs private details on screen, adds captions, your logo and music in your brand, and makes shorts, with your approval at four moments. Runs in the Code tab of the Claude desktop app on a Mac and installs its own tools, with nothing to type. Never publishes anything and never changes your original footage. Needs the Business Brain plugin.",
+  "author": {
+    "name": "Hyper Entrepreneur"
+  }
+}

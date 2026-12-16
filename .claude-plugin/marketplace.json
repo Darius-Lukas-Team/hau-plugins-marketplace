@@ -24,6 +24,11 @@
       "name": "hau-speed-to-lead",
       "source": "./plugins/hau-speed-to-lead",
       "description": "Hyper AI University Speed to Lead: everyone who shows interest in your business gets a personal reply ready within the hour, in your voice, as a draft in your own mailbox. It then follows the conversation with reminders and check-backs until the lead is won, lost or goes quiet, and keeps your pipeline in Notion and your CRM up to date. It never makes or sends quotes. Needs the Business Brain plugin."
+    },
+    {
+      "name": "hau-video-engine",
+      "source": "./plugins/hau-video-engine",
+      "description": "Hyper AI University Video Engine: drop raw footage in a folder and say \"edit this\". Claude plans the edit, cuts silences, filler words and retakes, blurs private details on screen, adds captions, your logo and music in your brand, and makes shorts, with your approval at four moments. Runs in the Code tab of the Claude desktop app on a Mac and installs its own tools, with nothing to type. Never publishes anything and never changes your original footage. Needs the Business Brain plugin."
     }
   ]
 }

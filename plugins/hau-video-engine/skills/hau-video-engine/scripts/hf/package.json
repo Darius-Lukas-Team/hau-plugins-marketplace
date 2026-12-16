@@ -1,0 +1,6 @@
+{
+  "name": "hau-video-engine-graphics",
+  "private": true,
+  "description": "HyperFrames, pinned: setup.sh installs exactly these versions with npm ci.",
+  "dependencies": { "hyperframes": "0.10.33" }
+}
